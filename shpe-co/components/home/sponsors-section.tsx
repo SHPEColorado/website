@@ -132,18 +132,18 @@ function TierRow({
     cols === 1
       ? "grid-cols-1 justify-center"
       : cols === 2
-        ? "grid-cols-1 sm:grid-cols-2 justify-center"
-        : "grid-cols-2 sm:grid-cols-3 justify-center";
+        ? "grid-cols-1 md:grid-cols-2 justify-center"
+        : "grid-cols-1 md:grid-cols-3 justify-center";
 
-  // If we hide the badge, don't allocate the left column.
+  // Keep the tier badge above the logos on mobile, beside them on desktop.
   const wrapperClass = hideBadge
     ? "mt-6"
-    : "mt-6 grid grid-cols-[auto,1fr] items-center gap-x-6 gap-y-4";
+    : "mt-6 grid grid-cols-1 items-center gap-x-6 gap-y-4 md:grid-cols-[auto,1fr]";
 
   return (
     <div className={wrapperClass}>
       {!hideBadge && (
-        <div className="justify-self-start self-center">
+        <div className="justify-self-center self-center md:justify-self-start">
           <TierBadge tier={tier} size={BADGE_SIZE} />
           <span className="sr-only">{ReadableTier[tier]} sponsors</span>
         </div>

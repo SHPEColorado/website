@@ -7,6 +7,9 @@ type Props = { src: string; alt: string; className?: string };
 
 export default function FlyerPreview({ src, alt, className }: Props) {
   const [open, setOpen] = useState(false);
+  const isDriveThumbnail = src.startsWith(
+    "https://drive.google.com/thumbnail?"
+  );
 
   return (
     <>
@@ -22,6 +25,7 @@ export default function FlyerPreview({ src, alt, className }: Props) {
           src={src}
           alt={alt}
           fill
+          unoptimized={isDriveThumbnail}
           className="object-contain transition-transform duration-200 ease-out group-hover:scale-[1.03]"
           sizes="(min-width:1280px) 280px, (min-width:1024px) 240px, (min-width:640px) 320px, 92vw"
           quality={60}
@@ -46,6 +50,7 @@ export default function FlyerPreview({ src, alt, className }: Props) {
                 src={src}
                 alt={alt}
                 fill
+                unoptimized={isDriveThumbnail}
                 className="object-contain"
                 sizes="80vw"
                 quality={70}

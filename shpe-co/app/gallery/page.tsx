@@ -48,6 +48,7 @@ export default async function GalleryPage() {
                 alt={img.name}
                 width={img.width ?? 1600}
                 height={img.height ?? 900}
+                unoptimized
                 sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
                 className="w-full h-auto rounded-lg border border-slate-200 bg-slate-50
                            transition-transform group-hover:scale-[1.01]"

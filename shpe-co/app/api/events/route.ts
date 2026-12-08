@@ -69,7 +69,9 @@ function pickFlyerUrl(description?: string): string | undefined {
   // 1) Google Drive file → convert to uc?export=view
   for (const u of urls) {
     const id = extractDriveId(u);
-    if (id) return `https://drive.google.com/uc?export=view&id=${id}`;
+    if (id) {
+      return `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w1600`;
+    }
   }
 
   // 2) Direct image URLs

@@ -62,7 +62,7 @@ export async function GET() {
     name: f.name,
     mimeType: f.mimeType,
     pageUrl: f.webViewLink ?? `https://drive.google.com/file/d/${f.id}/view`,
-    viewUrl: `https://drive.google.com/uc?export=view&id=${f.id}`,
+    viewUrl: `https://drive.google.com/thumbnail?id=${encodeURIComponent(f.id)}&sz=w1200`,
     width: f.imageMediaMetadata?.width ?? null,
     height: f.imageMediaMetadata?.height ?? null,
   }));

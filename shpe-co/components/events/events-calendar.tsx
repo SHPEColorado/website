@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import FullCalendar from "@fullcalendar/react";
 import dayGridPlugin from "@fullcalendar/daygrid";
 import listPlugin from "@fullcalendar/list";
@@ -17,25 +17,23 @@ type EventInput = {
   extendedProps?: Record<string, unknown>;
 };
 
+const subscribeToHydration = () => () => {};
+const getHydrationSnapshot = () => true;
+const getServerHydrationSnapshot = () => false;
+
 export default function EventsCalendar() {
   const [events, setEvents] = useState<EventInput[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const calendarRef = useRef<FullCalendar | null>(null);
-
-  // Decide initial view on the client
-  const [initialView, setInitialView] = useState<"dayGridMonth" | "listMonth">(
-    "dayGridMonth"
+  const hydrated = useSyncExternalStore(
+    subscribeToHydration,
+    getHydrationSnapshot,
+    getServerHydrationSnapshot
   );
-  const [hydrated, setHydrated] = useState(false);
-
-  // Set initial view once we’re on the client
-  useEffect(() => {
-    setHydrated(true);
-    if (typeof window !== "undefined") {
-      const isMobile = window.matchMedia("(max-width: 640px)").matches;
-      setInitialView(isMobile ? "listMonth" : "dayGridMonth");
-    }
-  }, []);
+  const initialView =
+    hydrated && window.matchMedia("(max-width: 640px)").matches
+      ? "listMonth"
+      : "dayGridMonth";
 
   // Load events
   useEffect(() => {

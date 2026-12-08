@@ -164,6 +164,11 @@ export default function AboutPage() {
             The SHPE Colorado Chapter was honored by the SHPE National Board of
             Directors as the 2004 Region 3 Professional Chapter of the Year.
           </p>
+          <p className="mt-3 text-slate-700">
+            More recently, the chapter earned the 2024–2025 Silver Chapter
+            Award and the 2025–2026 Bronze Chapter Award through SHPE&apos;s
+            National Chapter Program.
+          </p>
         </div>
       </section>
 

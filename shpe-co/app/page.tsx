@@ -3,6 +3,7 @@ export const dynamic = "force-dynamic";
 import Link from "next/link";
 import Image from "next/image";
 import UpcomingEvents from "@/components/home/upcoming-events";
+import ChapterAwards from "@/components/home/chapter-awards";
 // import InstagramGrid from "@/components/home/instagram-grid";
 import SponsorsSection from "@/components/home/sponsors-section";
 
@@ -110,6 +111,8 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      <ChapterAwards />
 
       {/* INSTAGRAM FLYERS (auto) */}
       {/* <InstagramGrid limit={6} /> */}

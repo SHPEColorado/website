@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  allowedDevOrigins: ["10.0.0.211"],
   images: {
     // Let next/image fetch & optimize images from Google Drive + Drive thumbnails
     remotePatterns: [
